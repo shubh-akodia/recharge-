@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="recharge.css">
+    <script src="recharge.js">  
+    </script>
+    <!-- SweetAlert CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+    <center>
+        Customer Name:-<input type="text" id="custname" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g,''); checkFields();" 
+       placeholder="Enter name"><br><br>
+        Mobile no:-<input type="text" id="mob1" maxlength="10" oninput="this.value=this.value.replace(/\D/g,''); checkFields()" placeholder="10 digit mobile number">
+
+        <span id="mobile_error"></span><br><br>
+        Mobile Operator :-<select onchange="SIM()" id=sim_optr disabled >
+            <option>select SIM</option>
+            <option value="JIO">JIO</option>
+            <option value="AIRTEL">AIRTEL</option>
+            <option value="VI">VI</option>
+            <option value="BSNL">BSNL</option>
+        </select><br><br>
+        Recharge Plan :-<select onchange="sel();showPlanDetails()" id=select disabled>
+            <option>select recharge plan</option>
+            <option value="299">299-28days</option>
+            <option value="399">399-49days</option>
+            <option value="799">799-90days</option>
+        </select><br><br>
+        <span id="planDetails"></span><br><br>
+
+        Total_amount with 18% gst:-<input type=" text" id="tagst" readonly><br><br>
+        <button id="btn" onclick="paym()" disabled>PAY</button><br><br>
+        <!-- div1 start section  -->
+        <div style="display:none" id="div1">
+            <span id="mob">Mobile no</span><br>
+            <span id="sim"></span><br>
+            <span id="tpayment">total payment</span><br><br>
+            Payment Mode:- <select id="selct1" onchange="sel2()">
+                <option>payment mode</option>
+                <option value="cash" id="cash11">cash</option>
+                <option value="upi">upi</option>
+                <option value="credit_card">credit card</option>
+                <option value="debit_card">debit card</option>
+                <option value="netbanking">netbanking</option>
+            </select><br><br>
+            <!-- <span id="cashsummary"></span><br> -->
+            <button id="btn2" onclick="paym2()" style="display:none">payment</button><br>
+        </div>
+        <!-- div1 end section -->
+
+        <!-- div2 start section -->
+        <div id="div2" style="display:none">
+            Coustmer Name:- <input type="text" id="custname2"><br><br>
+            Total Payment:-<input type="text" id="totalpayment2"><br><br>
+            <button id="btn3" onclick="rechargebtn()">Recharge</button>
+        </div>
+        <!-- div2 end section -->
+        <div id="div3">
+            <span id="one"></span><br>
+            <span id="two"></span><br>
+            <span id="three"></span><br>
+            <span id="plan_price"></span><br>
+            <span id="time"></span><br>
+            <span id="mode"></span>
+        </div>
+        <!-- div3 end section -->
+        <!-- start upi section -->
+        <!--start upi div -->
+        <div style="display:none" id="upidiv">
+            Enter Valid Upi ID:- <input type="text" id="upiid" oninput="validateUpi()"><br><br>
+            Upi ID:-<span style="color: green;">9109817659@ybl</span><br>
+            <span style="color: green;">9109817659@upi</span><br>
+            <span style="color: green;">9109817659@paytm</span><br>
+            <span id="upi_error"></span><br>
+            <button id="upibtn" onclick="upipay()" disabled>payment</button><br><br>
+            <span id="spanupi"></span><br>
+            <span id="upi_recharge_sucess"></span>
+        </div>
+        <!--end upi div -->
+        <!-- end upi section -->
+        <!-- credit card section start -->
+        <div style="display:none" id="creditdiv">
+            Credit Card_Number:-<input type="text" id="card_num" maxlength="16"   oninput="checkCardCVV()">
+            CVV No:-<input type="text" id="cvv" placeholder="CVV" maxlength="3" oninput="checkCardCVV()"><br>
+            <span id="span_card_error"></span><br>
+            <span id="span_length_error"></span><br>
+            <span id="span_text"></span><br>
+            <button id="card_btn" onclick="credit_card()" disabled>payment</button><br><br>
+            <span id="credit_card_num"></span>
+        </div>
+        <!-- creadit card section end -->
+        <!-- debit card section strat -->
+        <div style="display:none" id="debit_div">
+            Debit Card Number-:<input type="text" id="d_card" oninput="dcheckCardCVV()" maxlength="16">
+            CVV No:-<input type="text" id="cvvd" placeholder="CVV" maxlength="3" oninput="dcheckCardCVV()"><br>
+            <br>
+            <span id="span_debit_error"></span><br>
+            <span id="span_dlength_error"></span><br>
+            <span id="span_dtext"></span><br>
+            <button id="d_btn" onclick="debit_card()" disabled>payment</button><br><br>
+            <span id="debit_card_num"></span><br>
+        </div>
+        <!-- end debit card section -->
+        <!-- start netbanking -->
+        <div>
+
+            <div id="sel_bank" style="display:none">
+                Select Your Bank:
+                <select id="netbanking_sel" onchange="validateBank()">
+                    <option value="" id="sel_bank">--select bank--</option>
+                    <option value="SBI">SBI</option>
+                    <option value="HDFC">HDFC</option>
+                    <option value="ICICI">ICICI</option>
+                    <option value="AXIS">AXIS</option>
+                </select><br><br>
+                <span id="plz_select_plan"></span><br>
+                <button onclick="netbanking_pay()" disabled id="netbankbtn">Pay</button><br><br>
+                <span id="not_selected_bank"></span>
+            </div>
+            <div id="all_summary" style="display:none">
+            <span id="summary">SUMMARY</span><br>
+            <span id="sbi"></span>
+            <span id="hdfc"></span>
+            <span id="icici"></span>
+            <span id="axic"></span><br>
+            <span id="mbl_summary" style="color:green"></span><br>
+            <span id="sim_summary" style="color:green"></span><br>
+            <span id="sum_total_payment" style="color:green"></span><br>
+            <span id="coustmer_name_summary" style="color:green"></span><br>
+            <span id="one_sum" style="color:green"></span><br>
+            <span id="two_sum" style="color:green"></span><br>
+            <span id="three_sum" style="color:green"></span><br>
+            <span id="four_sum" style="color:green"></span><br>
+            <span id="five_sum" style=color:green></span><br>
+            <span id="mode_sum" style="color:green"></span><br>
+         </div>
+        <!-- end netbanking section -->
+
+    </center>
+</body>
+
+</html>

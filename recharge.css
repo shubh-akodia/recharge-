@@ -1,0 +1,140 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+    padding: 30px;
+    position: absolute;
+    right: 550px;
+}
+
+center {
+    width: 100%;
+    max-width: 550px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 7px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+
+#cashsummary {
+    color: red;
+}
+
+span {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+button {
+    width: 94%;
+    padding: 12px;
+    border: none;
+    background:#007bff;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    background: #005fcc;
+}
+
+
+div {
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: 1px solid #eee;
+}
+
+#mobile_error,
+#upi_error,
+#span_card_error,
+#span_length_error,
+#span_debit_error,
+#not_selected_bank {
+    color: red;
+    font-weight: bold;
+}
+
+
+#upi_recharge_sucess,
+#credit_card_num,
+#debit_card_num,
+#summary,
+#coustmer_name_summary,
+#sum_total_payment {
+    color: green;
+    font-weight: 600;
+}
+
+
+@media(max-width: 480px) {
+    center {
+        width: 95%;
+        padding: 15px;
+    }
+
+    input, select, button {
+        width: 100%;
+    }
+}
+ #cashsummary {
+            color: red
+        }
+body {
+    
+   
+    
+    margin: 0;
+    padding: 20px;
+}
+
+
+center {
+    width: 100%;
+}
+
+
+
+button {
+    padding: 8px 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background-color:gray;
+    
+    
+}
+
+div {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    
+}
